@@ -13,9 +13,11 @@ CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
 MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 app = FastAPI(title="AI Email Writer")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
+    allow_origin_regex=r"https://ai-email-writer-b8g6.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
